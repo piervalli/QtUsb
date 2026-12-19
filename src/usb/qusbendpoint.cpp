@@ -37,7 +37,7 @@ static void LIBUSB_CALL cb_out(struct libusb_transfer *transfer)
                transfer->length);
 
     if (sent > 0) {
-        endpoint->m_buf = endpoint->m_buf.mid(0, total - sent); // Remove what was sent
+        endpoint->m_buf = endpoint->m_buf.mid(sent); // Remove what was sent
     }
 
     // Only a successful partial transfer may be submitted again. Error and
